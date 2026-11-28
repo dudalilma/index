@@ -1,0 +1,310 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><title>TEAcolhe</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet"/>
+<style>:root{--blue:#2D5BE3;--blue-d:#163A7A;--red:#D64545;--yellow:#F6C026;--ink:#1B2A5C;--mute:#5B6678;--bg:#F8F9FB;--line:#DDE3EE}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:20px 18px 120px}
+h1,h2,h3{line-height:1.2;margin:0 0 8px}h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}p{margin:0 0 12px;color:var(--mute)}
+.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(23,35,59,.07)}
+button{font-family:inherit}.btn{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin:8px 0}
+.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}.btn.red{background:var(--red)}.btn.sm{width:auto;min-height:44px;padding:0 18px;display:inline-block;margin:4px 8px 4px 0}
+input,textarea,select{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;margin:6px 0;background:#fff}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.tile{background:#fff;border-radius:20px;padding:18px 14px;border:0;text-align:left;box-shadow:0 2px 10px rgba(23,35,59,.07);font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;min-height:96px}
+.tile span{display:block;font-size:28px;margin-bottom:6px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav button{flex:1;border:0;background:none;font-size:12px;font-weight:700;color:var(--mute);min-height:56px;cursor:pointer}
+.nav button.on{color:var(--blue)}.nav .ic{display:block;font-size:22px}
+.fab{position:fixed;right:max(18px,calc(50% - 222px));bottom:84px;width:60px;height:60px;border-radius:50%;border:0;background:var(--yellow);font-size:28px;box-shadow:0 6px 18px rgba(23,35,59,.25);cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.chip{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;min-height:44px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.badge{display:inline-block;background:#E4EDFB;color:var(--blue-d);border-radius:99px;padding:2px 10px;font-size:14px;font-weight:700}
+.warn{background:#FFF6D6;border-radius:14px;padding:12px;font-size:15px;color:#6A5200;margin-bottom:12px}
+.map{height:300px;border-radius:20px;overflow:hidden;margin-bottom:12px}.msg{padding:10px 14px;border-radius:16px;margin:6px 0;max-width:85%;background:#fff}.msg.u{background:var(--blue);color:#fff;margin-left:auto}
+.splash{position:fixed;inset:0;background:#fff;display:grid;place-items:center;text-align:center;z-index:9;animation:out .5s 2.8s forwards}
+.dots{position:relative;width:120px;height:120px;margin:0 auto 18px}.dots i{position:absolute;width:56px;height:56px;border-radius:50%;opacity:0;animation:in .6s forwards,join .8s 1.6s forwards}
+.dots i:nth-child(1){background:var(--blue);left:0;top:10px;animation-delay:.2s,1.6s}.dots i:nth-child(2){background:var(--red);right:0;top:10px;animation-delay:.7s,1.6s}.dots i:nth-child(3){background:var(--yellow);left:32px;bottom:0;animation-delay:1.1s,1.6s}
+.splash h1{opacity:0;animation:in .6s 2s forwards}.splash p{opacity:0;animation:in .6s 2.3s forwards}
+@keyframes in{to{opacity:1}}@keyframes join{to{transform:scale(.88)}}@keyframes out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.splash,.splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+body{background:radial-gradient(circle at 50% 35%,#fff,#F3F5F9)}
+.word{font-size:30px;letter-spacing:-.5px;margin:14px 0 4px}.word span{color:var(--ink)}.word .co{color:#E8645A}
+.lg-heart{fill:#2D5BE3;fill-opacity:0;stroke:#2D5BE3;stroke-width:2;stroke-dasharray:220;stroke-dashoffset:220;animation:draw 1.1s .2s ease forwards,fillin .5s 1.2s forwards}
+.lg-face{opacity:0;animation:fadein .5s 1.6s forwards}
+.splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#fff,#F3F5F9);display:grid;place-items:center;text-align:center;z-index:9;animation:out .5s 3s forwards}
+.splash .word,.splash p{opacity:0;animation:fadein .6s 1.9s forwards}.splash p{animation-delay:2.2s;font-size:14px}
+.auth .enter{text-align:center;padding:28px 0 18px;animation:rise .7s ease both}.auth .seg,.auth .form,.auth .btn.ghost{animation:rise .7s .15s ease both}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fillin{to{fill-opacity:1}}@keyframes fadein{to{opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes out{to{opacity:0;visibility:hidden}}
+.seg{display:flex;background:#EBEEF4;border-radius:16px;padding:4px;margin-bottom:14px}.seg button{flex:1;border:0;background:none;border-radius:12px;min-height:46px;font-size:14px;font-weight:700;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}.seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(27,42,92,.12)}
+.form{background:#fff;border-radius:20px;padding:14px;box-shadow:0 2px 10px rgba(27,42,92,.06);margin-bottom:10px}.form input{background:#F8F9FB;border-color:transparent}
+.links{display:flex;justify-content:space-between}.link{border:0;background:none;color:var(--blue);font-weight:700;font-size:15px;min-height:44px;cursor:pointer}
+.btn{transition:transform .15s,opacity .15s}.btn:active{transform:scale(.98)}.btn.ghost{background:none;color:var(--mute);font-weight:700}
+.hi{color:var(--blue);font-weight:700}.sec{margin:18px 0 10px}
+.tile{display:flex;flex-direction:column;gap:2px}.tile b{font-size:15px}.tile small{color:var(--mute);font-weight:400;font-size:13px}
+.tile .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#E9EFFD;font-size:22px;margin-bottom:10px}
+.tile:nth-child(2) .ico{background:#FDEBEA}.tile:nth-child(3) .ico{background:#FFF3D6}.tile:nth-child(4) .ico{background:#E3F4EF}.tile:nth-child(5) .ico{background:#EEE8FB}.tile:nth-child(6) .ico{background:#FFEBDD}
+/* mobile-first: moldura de celular no desktop, tela cheia no celular */
+#root{position:relative;height:100vh;height:100dvh;overflow:hidden;background:#F8F9FB}
+.app{max-width:none;height:100%;min-height:0;overflow-y:auto;padding:20px 18px 130px;-webkit-overflow-scrolling:touch}
+.nav{position:absolute;left:0;right:0;width:auto;max-width:none;transform:none}
+.fab{position:absolute;right:18px;bottom:84px}
+.splash{position:absolute}
+@media(min-width:520px){body{display:grid;place-items:center;min-height:100vh;background:#DDE2EC}
+#root{width:390px;height:min(844px,calc(100vh - 32px));border-radius:48px;border:10px solid #1B2A5C;box-shadow:0 20px 60px rgba(27,42,92,.3)}
+#root::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:28px;border-radius:20px;background:#1B2A5C;z-index:20}
+.app{padding-top:52px}}
+/* ícones minimalistas */
+.tile .ico{background:#F0F3F9!important;color:var(--ink)}
+.nav .ic{height:24px;display:grid;place-items:center;margin-bottom:2px}
+.fab{background:var(--blue);color:#fff;display:grid;place-items:center}
+.badge svg{margin-right:2px}
+</style></head><body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<script type="text/babel">
+const {useEffect,useState}=React;
+const configured=false, supabase=null;
+const MapContainer=({style})=><div style={{...style,display:'grid',placeItems:'center',background:'#E9EFFD',color:'#1B2A5C',textAlign:'center',padding:16}}>Mapa interativo disponível ao rodar o projeto localmente (npm run dev).</div>;
+const TileLayer=()=>null,Marker=()=>null,Popup=()=>null;
+
+// Dados de exemplo. Substitua por dados reais verificados (tabelas places/professionals/events).
+const places = [
+  { id: 1, name: 'Centro de Apoio Exemplo', cat: 'Apoio', lat: -8.0476, lng: -34.877, addr: 'Recife, PE', hours: 'Seg–Sex, 8h–17h', access: 'Rampa e banheiro adaptado' },
+  { id: 2, name: 'Clínica Exemplo', cat: 'Saúde', lat: -8.0631, lng: -34.8711, addr: 'Boa Viagem, Recife', hours: 'Seg–Sáb, 8h–18h', access: 'Ambiente com baixo ruído' },
+  { id: 3, name: 'Parque Inclusivo Exemplo', cat: 'Lazer', lat: -8.0178, lng: -34.8466, addr: 'Recife, PE', hours: 'Todos os dias, 6h–18h', access: 'Piso acessível' },
+]
+const professionals = [
+  { id: 1, name: 'Profissional Exemplo', specialty: 'Psicologia', region: 'Recife', verified: true, bio: 'Experiência com infância e inclusão escolar.' },
+  { id: 2, name: 'Profissional Exemplo', specialty: 'Fonoaudiologia', region: 'Olinda', verified: false, bio: 'Atendimento presencial e online.' },
+]
+const events = [
+  { id: 1, title: 'Encontro de famílias', date: 'Sáb, 10h', place: 'Recife', going: 24 },
+  { id: 2, title: 'Palestra: direitos e acessibilidade', date: 'Qua, 19h', place: 'Online', going: 61 },
+]
+
+
+
+
+
+
+const CATS = ['Todos', 'Saúde', 'Educação', 'Apoio', 'Lazer']
+const DOC_CATS = ['Laudos', 'Relatórios médicos', 'Relatórios escolares', 'Receitas', 'Carteirinhas', 'Avaliações', 'Outros']
+const TABS = [['home', 'home', 'Início'], ['map', 'map', 'Mapa'], ['community', 'chat', 'Comunidade'], ['pros', 'pulse', 'Profissionais'], ['me', 'user', 'Perfil']]
+
+function Icon({ n, s = 22 }) {
+  const P = {
+    home: <path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6" />,
+    map: <><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></>,
+    chat: <path d="M4 5h16v11H9l-5 4z" />,
+    pulse: <path d="M3 12h4l3-7 4 14 3-7h4" />,
+    user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></>,
+    users: <><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><circle cx="17" cy="9" r="2.5" /><path d="M17 14.5c2.2 0 4 1.8 4 4" /></>,
+    doc: <path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6" />,
+    cal: <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></>,
+    spark: <path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" />,
+    lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></>,
+    check: <path d="M5 12l4 4 10-10" />,
+  }
+  return (<svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: 'middle' }}>{P[n]}</svg>)
+}
+function Logo({ size = 72 }) {
+  return (<svg width={size} height={size * .94} viewBox="0 0 64 60" aria-hidden="true">
+    <path className="lg-heart" d="M32 56C10 40 4 28 4 18C4 9 11 4 19 4C25 4 29 7 32 12C35 7 39 4 45 4C53 4 60 9 60 18C60 28 54 40 32 56Z" />
+    <g className="lg-face"><circle cx="22" cy="24" r="4.5" fill="#fff" /><circle cx="42" cy="24" r="4.5" fill="#fff" />
+      <path d="M23 36Q32 44 41 36" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" /></g></svg>)
+}
+function Wordmark() { return <h1 className="word"><span>TEA</span><span className="co">colhe</span></h1> }
+function Splash() {
+  return (<div className="splash" aria-hidden="true"><div><Logo size={84} /><Wordmark /><p>Acolher, conectar e apoiar.</p></div></div>)
+}
+
+function Auth({ onGuest, onDemo }) {
+  const [mode, setMode] = useState('login'), [role, setRole] = useState('family')
+  const [f, setF] = useState({ email: '', password: '', name: '', specialty: '', registry: '', region: '' })
+  const [msg, setMsg] = useState('')
+  const set = k => e => setF({ ...f, [k]: e.target.value })
+  async function submit() {
+    if (!configured) { if (mode === 'reset') return setMsg('Modo demonstração: link de recuperação simulado.'); return onDemo(role, f.name) }
+    if (mode === 'reset') {
+      const { error } = await supabase.auth.resetPasswordForEmail(f.email)
+      return setMsg(error ? error.message : 'Enviamos um link para o seu e-mail.')
+    }
+    if (mode === 'login') {
+      const { error } = await supabase.auth.signInWithPassword({ email: f.email, password: f.password })
+      return setMsg(error ? 'E-mail ou senha incorretos.' : '')
+    }
+    const { data, error } = await supabase.auth.signUp({ email: f.email, password: f.password })
+    if (error) return setMsg(error.message)
+    const id = data.user?.id
+    if (id) {
+      await supabase.from('profiles').upsert({ id, role, name: f.name })
+      if (role === 'professional') await supabase.from('professionals').upsert({ id, specialty: f.specialty, registry: f.registry, region: f.region })
+    }
+    setMsg('Conta criada. Confirme o e-mail, se solicitado. Perfis profissionais recebem o selo após verificação.')
+  }
+  return (<div className="app auth">
+    <div className="enter"><Logo size={56} /><h1>Bem-vindo ao TEAcolhe</h1><p>Um espaço para informação, apoio e conexão.</p></div>
+    <div className="seg" role="tablist">
+      <button role="tab" aria-selected={role === 'family'} className={role === 'family' ? 'on' : ''} onClick={() => setRole('family')}>Entrar como família</button>
+      <button role="tab" aria-selected={role === 'professional'} className={role === 'professional' ? 'on' : ''} onClick={() => setRole('professional')}>Sou profissional de saúde</button></div>
+    <div className="form">
+      {mode === 'signup' && <input placeholder="Nome" value={f.name} onChange={set('name')} />}
+      {mode === 'signup' && role === 'professional' && <>
+        <input placeholder="Área de atuação / especialidade" value={f.specialty} onChange={set('specialty')} />
+        <input placeholder="Registro profissional (ex.: CRP 02/00000)" value={f.registry} onChange={set('registry')} />
+        <input placeholder="Cidade/região de atendimento" value={f.region} onChange={set('region')} /></>}
+      <input type="email" placeholder="E-mail" value={f.email} onChange={set('email')} />
+      {mode !== 'reset' && <input type="password" placeholder="Senha" value={f.password} onChange={set('password')} />}
+      <button className="btn" onClick={submit}>{mode === 'login' ? 'Entrar' : mode === 'signup' ? 'Criar conta' : 'Enviar link'}</button>
+      {msg && <p role="status">{msg}</p>}
+      <div className="links"><button className="link" onClick={() => { setMsg(''); setMode(mode === 'login' ? 'signup' : 'login') }}>{mode === 'login' ? 'Criar conta' : 'Já tenho conta'}</button>
+        <button className="link" onClick={() => { setMsg(''); setMode('reset') }}>Recuperar senha</button></div>
+    </div>
+    <button className="btn ghost" onClick={onGuest}>Continuar como visitante</button>
+  </div>)
+}
+
+function Gate({ onSignup, onClose }) {
+  return (<div className="card" role="alertdialog"><h3>Crie sua conta gratuitamente para acessar este recurso.</h3>
+    <button className="btn" onClick={onSignup}>Criar conta</button><button className="btn alt" onClick={onClose}>Continuar explorando</button></div>)
+}
+
+function Home({ go, user, gate }) {
+  const items = [['docs', 'doc', 'Meus documentos', 'Laudos e relatórios'], ['map', 'map', 'Mapa de apoio', 'Locais perto de você'], ['community', 'users', 'Comunidade', 'Trocas e acolhimento'], ['pros', 'pulse', 'Profissionais', 'Encontre especialistas'], ['ai', 'spark', 'Assistente', 'Tire suas dúvidas'], ['events', 'cal', 'Eventos', 'Encontros e oficinas']]
+  return (<><small className="hi">Olá!</small><h1>Que bom ter você por aqui.</h1><p>Como podemos apoiar você hoje?</p>
+    <h3 className="sec">Acesso rápido</h3>
+    <div className="grid">{items.map(([k, i, t, sub]) => <button key={k} className="tile" onClick={() => go(k)}><span className="ico"><Icon n={i} /></span><b>{t}</b><small>{sub}</small></button>)}</div>
+    <h3 className="sec">Sugestões para você</h3>
+    {events.slice(0, 1).map(e => <div className="card" key={e.id}><span className="badge">Evento</span><h3>{e.title}</h3><p>{e.date} · {e.place}</p></div>)}
+  </>)
+}
+
+function MapTab() {
+  const [cat, setCat] = useState('Todos'), [q, setQ] = useState('')
+  const list = places.filter(p => (cat === 'Todos' || p.cat === cat) && p.name.toLowerCase().includes(q.toLowerCase()))
+  return (<><h2>Mapa de Apoio</h2>
+    <input placeholder="O que você está procurando?" value={q} onChange={e => setQ(e.target.value)} />
+    <div className="chips">{CATS.map(c => <button key={c} className={'chip' + (cat === c ? ' on' : '')} onClick={() => setCat(c)}>{c}</button>)}</div>
+    <div className="map"><MapContainer center={[-8.0476, -34.877]} zoom={12} style={{ height: '100%' }}>
+      <TileLayer attribution="&copy; OpenStreetMap" url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
+      {list.map(p => <Marker key={p.id} position={[p.lat, p.lng]}><Popup><b>{p.name}</b><br />{p.cat} · {p.addr}</Popup></Marker>)}
+    </MapContainer></div>
+    {list.map(p => <div className="card" key={p.id}><span className="badge">{p.cat}</span><h3>{p.name}</h3><p>{p.addr}<br />{p.hours}<br />Acessibilidade: {p.access}</p></div>)}
+  </>)
+}
+
+function Pros() {
+  const [q, setQ] = useState(''), [list, setList] = useState(professionals)
+  useEffect(() => { if (configured) supabase.from('professionals').select('id,specialty,region,bio,verified,profiles(name)').then(({ data }) => data?.length && setList(data.map(d => ({ ...d, name: d.profiles?.name || 'Profissional' })))) }, [])
+  const shown = list.filter(p => (p.specialty + p.name).toLowerCase().includes(q.toLowerCase()))
+  return (<><h2>Profissionais</h2>
+    <input placeholder="Buscar profissional ou especialidade..." value={q} onChange={e => setQ(e.target.value)} />
+    <div className="warn">O TEAcolhe não substitui avaliação ou acompanhamento profissional.</div>
+    {shown.map(p => <div className="card" key={p.id}><h3>{p.name} {p.verified && <span className="badge"><Icon n="check" s={14} /> Verificado</span>}</h3>
+      <p>{p.specialty} · {p.region}<br />{p.bio}</p><button className="btn sm">Ver perfil</button></div>)}
+  </>)
+}
+
+function Community({ user, gate }) {
+  const [posts, setPosts] = useState([]), [text, setText] = useState('')
+  const load = () => configured && supabase.from('posts').select('*').order('created_at', { ascending: false }).limit(50).then(({ data }) => setPosts(data || []))
+  useEffect(() => { load() }, [])
+  async function publish() {
+    if (!user) return gate()
+    if (!text.trim()) return
+    if (!configured) { setPosts([{ id: Date.now(), body: text.trim(), created_at: new Date().toISOString() }, ...posts]); setText(''); return }
+    await supabase.from('posts').insert({ body: text.trim() }); setText(''); load()
+  }
+  async function report(id) { if (!user) return gate(); if (!configured) return alert('Denúncia simulada (modo demonstração).'); await supabase.from('reports').insert({ post: id, reason: 'denúncia' }); alert('Denúncia enviada. Obrigado por cuidar da comunidade.') }
+  return (<><h2>Comunidade</h2>
+    <div className="warn">Respeito e apoio sempre. Não compartilhe dados pessoais ou sensíveis de crianças.</div>
+    <textarea placeholder="Compartilhe uma dúvida ou experiência..." value={text} onChange={e => setText(e.target.value)} maxLength={1000} />
+    <button className="btn" onClick={publish}>Publicar</button>
+    {!posts.length && <p>Ainda não há conversas. Que tal começar a primeira?</p>}
+    {posts.map(p => <div className="card" key={p.id}><p style={{ color: 'inherit' }}>{p.body}</p>
+      <small>{new Date(p.created_at).toLocaleString('pt-BR')}</small><br /><button className="chip" onClick={() => report(p.id)}>Denunciar</button></div>)}
+  </>)
+}
+
+function Docs({ user }) {
+  const [docs, setDocs] = useState([]), [cat, setCat] = useState(DOC_CATS[0]), [q, setQ] = useState('')
+  const load = () => configured && supabase.from('documents').select('*').order('created_at', { ascending: false }).then(({ data }) => setDocs(data || []))
+  useEffect(() => { load() }, [])
+  async function add(e) {
+    const file = e.target.files[0]; if (!file) return
+    if (!configured) return alert('Conecte o Supabase para salvar documentos.')
+    const path = `${user.id}/${Date.now()}-${file.name.replace(/[^\w.-]/g, '_')}`
+    const up = await supabase.storage.from('documents').upload(path, file)
+    if (up.error) return alert('Não foi possível enviar o arquivo.')
+    await supabase.from('documents').insert({ category: cat, title: file.name, path }); load()
+  }
+  async function open(d) { const { data } = await supabase.storage.from('documents').createSignedUrl(d.path, 60); window.open(data.signedUrl) }
+  async function remove(d) { if (!confirm('Excluir este documento?')) return; await supabase.storage.from('documents').remove([d.path]); await supabase.from('documents').delete().eq('id', d.id); load() }
+  return (<><h2>Meus Documentos</h2><div className="warn"><Icon n="lock" s={16} /> Seus documentos são privados e devem ser protegidos.</div>
+    <select value={cat} onChange={e => setCat(e.target.value)}>{DOC_CATS.map(c => <option key={c}>{c}</option>)}</select>
+    <label className="btn" style={{ textAlign: 'center', lineHeight: '52px' }}>Adicionar documento<input type="file" hidden onChange={add} /></label>
+    <input placeholder="Pesquisar" value={q} onChange={e => setQ(e.target.value)} />
+    {docs.filter(d => d.title.toLowerCase().includes(q.toLowerCase())).map(d => <div className="card" key={d.id}><span className="badge">{d.category}</span><h3>{d.title}</h3>
+      <small>{new Date(d.created_at).toLocaleDateString('pt-BR')}</small><br />
+      <button className="btn sm" onClick={() => open(d)}>Visualizar</button><button className="btn sm red" onClick={() => remove(d)}>Excluir</button></div>)}
+  </>)
+}
+
+function Events() {
+  return (<><h2>Eventos e Encontros</h2>{events.map(e => <div className="card" key={e.id}><h3>{e.title}</h3><p>{e.date} · {e.place} · {e.going} participantes</p>
+    <button className="btn sm">Participar</button><button className="btn sm alt">Salvar</button></div>)}</>)
+}
+
+function Assistant() {
+  const [log, setLog] = useState([{ a: 1, t: 'Olá! Eu sou a assistente TEAcolhe. Como posso ajudar você hoje?' }]), [t, setT] = useState('')
+  const hints = ['Como organizar os documentos da criança?', 'Quais profissionais posso procurar?', 'Quais eventos estão acontecendo?']
+  function ask(q) {
+    // Versão inicial por palavras-chave. Troque por uma Edge Function com IA (veja o README).
+    const s = q.toLowerCase(); let r = 'Posso ajudar a navegar pelo app: documentos, mapa, profissionais, eventos e comunidade.'
+    if (s.includes('document')) r = 'Em Meus Documentos você separa laudos, relatórios e receitas por categoria. É preciso ter conta.'
+    else if (s.includes('profission')) r = 'Na aba Profissionais você busca por especialidade. Perfis com selo tiveram o registro verificado.'
+    else if (s.includes('evento')) r = 'Veja a tela Eventos e Encontros, no início do app.'
+    else if (/(diagn|medic|remédio|dose|sintoma)/.test(s)) r = 'Não posso dar diagnósticos nem orientações médicas. Converse com um profissional de saúde.'
+    setLog(l => [...l, { t: q }, { a: 1, t: r }]); setT('')
+  }
+  return (<><h2>Assistente TEAcolhe</h2>
+    <div className="warn">A assistente ajuda a navegar pelo app e não substitui um profissional de saúde.</div>
+    {log.map((m, i) => <div key={i} className={'msg' + (m.a ? '' : ' u')}>{m.t}</div>)}
+    <div className="chips" style={{ flexWrap: 'wrap' }}>{hints.map(h => <button key={h} className="chip" onClick={() => ask(h)}>{h}</button>)}</div>
+    <input placeholder="Escreva sua pergunta" value={t} onChange={e => setT(e.target.value)} onKeyDown={e => e.key === 'Enter' && t && ask(t)} /></>)
+}
+
+function Me({ user, signOut, goLogin }) {
+  return (<><h2>Meu Perfil</h2><div className="card"><h3>{user ? user.email : 'Visitante'}</h3>
+    <p>{user ? 'Seus dados ficam protegidos e são só seus.' : 'Crie uma conta para salvar documentos e participar.'}</p></div>
+    {user ? <button className="btn alt" onClick={signOut}>Sair</button> : <button className="btn" onClick={goLogin}>Entrar ou criar conta</button>}</>)
+}
+
+function App() {
+  const [splash, setSplash] = useState(true), [user, setUser] = useState(null), [guest, setGuest] = useState(false)
+  const [tab, setTab] = useState('home'), [gate, setGate] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setSplash(false), 3200)
+    if (!configured) return () => clearTimeout(t)
+    supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null))
+    const { data: sub } = supabase.auth.onAuthStateChange((_, s) => setUser(s?.user ?? null))
+    return () => { clearTimeout(t); sub.subscription.unsubscribe() }
+  }, [])
+  const go = k => { if (k === 'docs' && !user) return setGate(true); setGate(false); setTab(k) }
+  if (splash) return <Splash />
+  if (!user && !guest) return <Auth onGuest={() => setGuest(true)} onDemo={(r, n) => setUser({ id: 'demo', email: n || 'demo@teacolhe.app' })} />
+  const goLogin = () => { setGuest(false); setGate(false) }
+  const view = { home: <Home go={go} />, map: <MapTab />, pros: <Pros />, events: <Events />, ai: <Assistant />,
+    community: <Community user={user} gate={() => setGate(true)} />, docs: user && <Docs user={user} />,
+    me: <Me user={user} goLogin={goLogin} signOut={() => configured ? supabase.auth.signOut() : setUser(null)} /> }[tab]
+  return (<div className="app">
+    {gate && <Gate onSignup={goLogin} onClose={() => setGate(false)} />}
+    {view}
+    <button className="fab" aria-label="Assistente TEAcolhe" onClick={() => go('ai')}><Icon n="spark" s={26} /></button>
+    <nav className="nav" aria-label="Principal">{TABS.map(([k, i, t]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => go(k)}><span className="ic"><Icon n={i} /></span>{t}</button>)}</nav>
+  </div>)
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script></body></html>
